@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>X-Assasino Website</title>
+<style>
+  :root{
+    --bg1:#0b0f1a;
+    --bg2:#1a1430;
+    --accent:#a24bff;
+    --accent2:#6b3bff;
+    --muted:#9aa3b2;
+    --card:#11121a;
+    --glass: rgba(255,255,255,0.03);
+    --red:#ff4b4b;
+    --yellow:#d4b84b;
+    --glass-border: rgba(255,255,255,0.04);
+    --neon: 0 8px 30px rgba(162,75,255,0.18);
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(107,59,255,0.08), transparent),
+                radial-gradient(900px 450px at 90% 90%, rgba(162,75,255,0.06), transparent),
+                linear-gradient(180deg,var(--bg1),var(--bg2));
+    color:#eaf0ff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  .wrap{
+    max-width:420px;
+    margin:30px auto;
+    padding:28px;
+  }
+
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:18px;
+    padding:26px;
+    box-shadow: var(--neon), 0 6px 30px rgba(0,0,0,0.6);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(8px) saturate(1.1);
+  }
+
+  .header{
+    text-align:center;
+    margin-bottom:14px;
+  }
+  h1{
+    margin:6px 0 2px;
+    font-size:26px;
+    letter-spacing:0.6px;
+    color:var(--accent);
+    text-shadow: 0 6px 22px rgba(107,59,255,0.14);
+  }
+  .subtitle{
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .ip{
+    font-size:12px;
+    color:rgba(214,214,255,0.18);
+    margin-bottom:12px;
+  }
+
+  .field{
+    margin:12px 0;
+  }
+  .label{
+    font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:8px;
+  }
+  .input{
+    width:100%;
+    padding:14px 16px;
+    border-radius:10px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+    border:1px solid rgba(255,255,255,0.03);
+    color:#eaf0ff;
+    font-size:15px;
+    outline:none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45) inset;
+  }
+  .input::placeholder{ color: rgba(234,240,255,0.35); }
+
+  .types{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+  }
+  .type{
+    flex:1;
+    border-radius:12px;
+    padding:12px;
+    text-align:center;
+    cursor:pointer;
+    user-select:none;
+    font-weight:600;
+    font-size:14px;
+    color:#eaf0ff;
+    border:1px solid rgba(255,255,255,0.03);
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.06));
+    transition: transform .14s ease, box-shadow .14s ease, opacity .12s;
+  }
+  .type:active{ transform:translateY(2px); }
+  .type .small{ display:block; font-weight:500; font-size:12px; color:var(--muted); margin-top:6px; }
+
+  .type.active{
+    box-shadow: 0 8px 40px rgba(162,75,255,0.18);
+    border: 1px solid rgba(162,75,255,0.32);
+    transform: translateY(-6px);
+    background: linear-gradient(180deg, rgba(107,59,255,0.16), rgba(162,75,255,0.06));
+  }
+
+  .options{
+    margin-top:16px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .btn{
+    padding:14px 16px;
+    border-radius:12px;
+    border:none;
+    cursor:pointer;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:.3px;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.45);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .btn:active{ transform:translateY(1px); }
+  .btn.red{
+    background: linear-gradient(180deg,#ff5a5a,#d93a3a);
+    color:#fff;
+  }
+  .btn.purple{
+    background: linear-gradient(90deg,var(--accent),var(--accent2));
+    color:#fff;
+    box-shadow: 0 18px 50px rgba(107,59,255,0.22);
+  }
+
+  .status{
+    margin-top:16px;
+    padding:12px;
+    border-radius:10px;
+    font-family:monospace;
+    font-size:13px;
+    color:rgba(200,220,255,0.9);
+    background: linear-gradient(90deg, rgba(20,26,40,0.6), rgba(18,21,30,0.6));
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.02);
+  }
+
+  .smallfoot{
+    font-size:12px;color:var(--muted);
+    text-align:center;margin-top:12px;
+  }
+
+  @media (max-width:420px){
+    .wrap{ padding:12px; }
+    .card{ padding:18px; }
+  }
+
+  .toast{
+    position:fixed;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:28px;
+    background:linear-gradient(90deg,#1b1330,#2b1742);
+    color:#eaf0ff;
+    padding:12px 18px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    display:none;
+    z-index:1200;
+    font-size:14px;
+  }
+  .toast.show{ display:block; animation: toast-in .28s ease; }
+  @keyframes toast-in { from{ transform:translateX(-50%) translateY(10px); opacity:0 } to{ transform:translateX(-50%) translateY(0); opacity:1 } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="region" aria-label="X-Asasino Killer">
+      <div class="header">
+        <!-- Avatar sudah dihapus -->
+        <h1>X-Assasino</h1>
+        <div class="subtitle">Website Bug For WhatsApp Number — <span style="color:var(--muted)">Website</span></div>
+        <div class="ip">IP: <span style="color:rgba(234,240,255,0.55)">158.140.163.91</span></div>
+      </div>
+
+      <div class="field">
+        <label class="label">Input Target Number :</label>
+        <input class="input" id="target" placeholder="Enter A Target Number (62)" aria-label="target number input" />
+      </div>
+
+      <div class="field">
+        <label class="label">Select  Bug Type <small style="color:var(--muted);font-weight:500;margin-left:8px">(efect)</small></label>
+        <div class="types" role="tablist" aria-label="Attack types">
+          <div class="type active" data-type="force" role="tab" tabindex="0">
+            For Close
+            <span class="small">Close</span>
+          </div>
+          <div class="type" data-type="delay" role="tab" tabindex="0">
+            Delay
+            <span class="small">Invisible</span>
+          </div>
+          <div class="type" data-type="crash" role="tab" tabindex="0">
+            Crash
+            <span class="small">Beta</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label">Using Options</div>
+        <div class="options">
+          <button class="btn red" data-action="force-invis">Start Sending Bug</button>
+          <button class="btn red" data-action="heaven-sql">Stop Sending Bug</button>
+          <button class="btn purple" data-action="support">Support & Contact</button>
+        </div>
+      </div>
+
+      <div class="status" id="status">Ready to execute attack... <span style="opacity:0.6;font-size:12px;">(efect)</span></div>
+
+      <div class="smallfoot" style="margin-top:14px;">Bug WhatsApp © Malz - <span style="color:var(--muted)">X-Assasino</span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Only UI / Android</div>
+
+<script>
+  (function(){
+    const types = document.querySelectorAll('.type');
+    types.forEach(t => {
+      t.addEventListener('click', ()=> activateType(t));
+      t.addEventListener('keydown', (e)=> { if(e.key==='Enter' || e.key===' ') activateType(t); });
+    });
+
+    function activateType(el){
+      types.forEach(x => x.classList.remove('active'));
+      el.classList.add('active');
+      showToast('Mode: ' + el.dataset.type + ' (visual)');
+      updateStatus('Mode selected: ' + el.dataset.type);
+    }
+
+    document.querySelectorAll('.btn').forEach(b => {
+      b.addEventListener('click', ()=>{
+        if(b.dataset.action === 'support'){
+          showToast('Telegram : t.me/ffmalzhosting');
+        } else {
+          showToast('"' + b.textContent.trim() + '" — Android Only');
+        }
+        updateStatus('Tombol "' + b.textContent.trim() + '" ditekan.');
+      });
+    });
+
+    const toast = document.getElementById('toast');
+    let toTimer = null;
+    function showToast(msg, time=2200){
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toTimer);
+      toTimer = setTimeout(()=> toast.classList.remove('show'), time);
+    }
+
+    const status = document.getElementById('status');
+    function updateStatus(txt){
+      status.textContent = txt + '  ';
+      const small = document.createElement('span');
+      small.style.opacity = '0.6'; small.style.fontSize='12px';
+      small.textContent = '(efect)';
+      status.appendChild(small);
+    }
+
+    updateStatus('Ready to execute attack... (efect)');
+  })();
+</script>
+</body>
+</html>
